@@ -10,7 +10,7 @@
     "seed": "cd server && node seed.js",
     "start": "cd server && node server.js",
     "build": "cd client && npm install && npm run build",
-    "render-build": "cd server && npm install && cd ../client && npm install && npm run build",
+    "render-build": "cd server && npm install --omit=dev && cd ../client && npm install --include=dev && npm run build",
     "render-start": "cd server && node server.js"
   },
   "keywords": ["cafe", "management", "pos", "restaurant", "node", "express", "react", "mongodb"],
