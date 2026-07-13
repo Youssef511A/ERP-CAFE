@@ -50,7 +50,7 @@ export default function Dashboard() {
       ]);
 
       if (results[0].status === 'fulfilled') {
-        const d = results[0].value;
+        const d = results[0].value.data || results[0].value || {};
         setStats({
           revenue: d.todayRevenue ?? d.revenue ?? 0,
           orders: d.todayOrders ?? d.orders ?? 0,
@@ -78,12 +78,13 @@ export default function Dashboard() {
     }
   };
 
+  const weeklyArray = Array.isArray(weeklyData?.data) ? weeklyData.data : [];
   const lineChartData = {
-    labels: weeklyData?.labels || ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    labels: weeklyArray.length > 0 ? weeklyArray.map(d => d.date) : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     datasets: [
       {
         label: 'Revenue',
-        data: weeklyData?.data || weeklyData?.revenue || [0, 0, 0, 0, 0, 0, 0],
+        data: weeklyArray.length > 0 ? weeklyArray.map(d => d.totalRevenue) : [0, 0, 0, 0, 0, 0, 0],
         borderColor: '#f59e0b',
         backgroundColor: 'rgba(245, 158, 11, 0.1)',
         fill: true,
