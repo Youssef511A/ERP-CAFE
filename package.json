@@ -1,0 +1,22 @@
+{
+  "name": "cafe-management-system",
+  "version": "1.0.0",
+  "description": "A full-stack café management system with authentication, menu management, orders, inventory, and sales reporting",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "seed": "cd server && node seed.js",
+    "start": "cd server && node server.js",
+    "build": "cd client && npm install && npm run build",
+    "render-build": "cd server && npm install && cd ../client && npm install && npm run build",
+    "render-start": "cd server && node server.js"
+  },
+  "keywords": ["cafe", "management", "pos", "restaurant", "node", "express", "react", "mongodb"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
